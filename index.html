@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGM Marine Suite — Ana Menü</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0a1628;
+      --ocean:  #0d2137;
+      --wave:   #1a3a5c;
+      --accent: #00bcd4;
+      --gold:   #ffc107;
+      --text:   #e8f4f8;
+      --muted:  #8fb3c8;
+      --card:   rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.10);
+      --bg1:    #0a1628;
+      --bg2:    #0d2137;
+    }
+
+    [data-theme="light"] {
+      --navy:   #e8f4f8;
+      --ocean:  #d0e8f5;
+      --wave:   #b0d4e8;
+      --accent: #0086a8;
+      --gold:   #e6a800;
+      --text:   #0a1628;
+      --muted:  #3a5a6c;
+      --card:   rgba(0,0,0,0.04);
+      --border: rgba(0,0,0,0.10);
+      --bg1:    #d6eaf5;
+      --bg2:    #e8f4f8;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 50%;
+      width: 2.4rem; height: 2.4rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+      z-index: 999;
+    }
+    .theme-toggle:hover { background: var(--wave); }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      margin-top: 2rem;
+    }
+    .hero-logo {
+      font-size: 3.5rem;
+      margin-bottom: .5rem;
+      filter: drop-shadow(0 4px 16px rgba(0,188,212,.4));
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -.5px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      margin-top: .6rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      background: rgba(0,188,212,.15);
+      border: 1px solid rgba(0,188,212,.3);
+      color: var(--accent);
+      border-radius: 2rem;
+      padding: .3rem 1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 1.6rem 1.4rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .module-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-card, rgba(0,188,212,.08)) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.3);
+      border-color: var(--accent);
+    }
+
+    .module-num {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: .8;
+    }
+    .module-icon { font-size: 2.4rem; line-height: 1; }
+    .module-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .module-desc {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-top: .4rem;
+    }
+    .module-tag {
+      font-size: .72rem;
+      padding: .18rem .6rem;
+      border-radius: 2rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .module-arrow {
+      font-size: .85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: .4rem;
+    }
+
+    .module-card.soon {
+      opacity: .5;
+      pointer-events: none;
+    }
+    .soon-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--gold);
+      color: #000;
+      font-size: .68rem;
+      font-weight: 700;
+      padding: .2rem .55rem;
+      border-radius: 2rem;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: center;
+      opacity: .7;
+    }
+
+    @media (max-width: 500px) {
+      .modules { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Tema değiştir">🌙</button>
+
+  <div class="hero">
+    <div class="hero-logo">⚓</div>
+    <h1>AGM <span>Marine Suite</span></h1>
+    <p>Antalya Gemi Mühendislik — Operasyon Platformu</p>
+    <span class="hero-badge">BETA v0.1</span>
+  </div>
+
+  <div class="modules">
+
+    <a href="bakim.html" class="module-card" style="--accent-card: rgba(0,188,212,.1)">
+      <div class="module-num">Modül 01</div>
+      <div class="module-icon">🚢</div>
+      <div class="module-title">Su Altı Bakım<br>Hesaplayıcı</div>
+      <div class="module-desc">Tekne seçimi, iş kapsamı, işçilik ve malzeme hesabını adım adım yapın. Detaylı fiyat özeti oluşturun.</div>
+      <div class="module-tags">
+        <span class="module-tag">Boyut Hesabı</span>
+        <span class="module-tag">Sarf Malzeme</span>
+        <span class="module-tag">İşçilik</span>
+        <span class="module-tag">Fiyat Özeti</span>
+      </div>
+      <div class="module-arrow">Modüle Gir →</div>
+    </a>
+
+    <a href="crm.html" class="module-card" style="--accent-card: rgba(255,193,7,.08)">
+      <div class="module-num">Modül 02</div>
+      <div class="module-icon">👥</div>
+      <div class="module-title">CRM — Müşteri &<br>Talep Yönetimi</div>
+      <div class="module-desc">Müşteri kayıtları, tekne bilgileri ve talep takibi. Otomatik P1–P4 öncelik skorlaması ile iş akışı yönetimi.</div>
+      <div class="module-tags">
+        <span class="module-tag">Müşteri Kaydı</span>
+        <span class="module-tag">Talep Takibi</span>
+        <span class="module-tag">Öncelik Puanı</span>
+        <span class="module-tag">CSV Export</span>
+      </div>
+      <div class="module-arrow">Modüle Gir →</div>
+    </a>
+
+    <a href="servis.html" class="module-card" style="--accent-card: rgba(76,175,80,.08)">
+      <div class="module-num">Modül 03</div>
+      <div class="module-icon">🔧</div>
+      <div class="module-title">Servis Teklif<br>Hesaplayıcı</div>
+      <div class="module-desc">Motor, boya, mekanik, elektrik ve daha fazlası için servis kalemleri seçin. Otomatik fiyatlandırma ile teklif oluşturun.</div>
+      <div class="module-tags">
+        <span class="module-tag">Servis Kalemleri</span>
+        <span class="module-tag">Oran Kartı</span>
+        <span class="module-tag">KDV Hesabı</span>
+        <span class="module-tag">Yazdır</span>
+      </div>
+      <div class="module-arrow">Modüle Gir →</div>
+    </a>
+
+    <div class="module-card soon">
+      <div class="soon-badge">Yakında</div>
+      <div class="module-num">Modül 04</div>
+      <div class="module-icon">📋</div>
+      <div class="module-title">İş Emri &<br>Scheduling</div>
+      <div class="module-desc">İş emirleri oluşturun, teknisyen ataması yapın ve takvim üzerinde operasyonları planlayın.</div>
+      <div class="module-tags">
+        <span class="module-tag">İş Emri</span>
+        <span class="module-tag">Takvim</span>
+        <span class="module-tag">Atama</span>
+      </div>
+    </div>
+
+    <div class="module-card soon">
+      <div class="soon-badge">Yakında</div>
+      <div class="module-num">Modül 05</div>
+      <div class="module-icon">📦</div>
+      <div class="module-title">Stok &<br>Satın Alma</div>
+      <div class="module-desc">Malzeme envanteri, tedarikçi yönetimi ve satın alma talep akışı.</div>
+      <div class="module-tags">
+        <span class="module-tag">Envanter</span>
+        <span class="module-tag">Tedarikçi</span>
+        <span class="module-tag">Satın Alma</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">AGM · Antalya Gemi Mühendislik &nbsp;|&nbsp; Marine Suite Beta</div>
+
+  <script>
+    const THEME_KEY = 'marine_theme';
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    (function() {
+      const saved = localStorage.getItem(THEME_KEY) || 'dark';
+      applyTheme(saved);
+    })();
+  </script>
+</body>
+</html>
