@@ -1,309 +1,598 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AGM Marine Suite — Ana Menü</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>İşletim Sistemi — Gemi Mühendisliği & Yat Bakım</title>
+<style>
+  :root {
+    --bg: #FBFAF8;
+    --card: #FFFFFF;
+    --ink: #26261F;
+    --ink-2: #6A685F;
+    --ink-3: #97948A;
+    --line: rgba(40,38,30,0.10);
+    --line-soft: rgba(40,38,30,0.06);
 
-    :root {
-      --navy:   #0a1628;
-      --ocean:  #0d2137;
-      --wave:   #1a3a5c;
-      --accent: #00bcd4;
-      --gold:   #ffc107;
-      --text:   #e8f4f8;
-      --muted:  #8fb3c8;
-      --card:   rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.10);
-      --bg1:    #0a1628;
-      --bg2:    #0d2137;
-    }
+    --navy: #163A52;
 
-    [data-theme="light"] {
-      --navy:   #e8f4f8;
-      --ocean:  #d0e8f5;
-      --wave:   #b0d4e8;
-      --accent: #0086a8;
-      --gold:   #e6a800;
-      --text:   #0a1628;
-      --muted:  #3a5a6c;
-      --card:   rgba(0,0,0,0.04);
-      --border: rgba(0,0,0,0.10);
-      --bg1:    #d6eaf5;
-      --bg2:    #e8f4f8;
-    }
+    --blue: #1B5E8C;     --blue-bg: #E8F1F8;   --blue-ink: #0E3D5E;
+    --teal: #0E6E56;     --teal-bg: #E2F4EE;   --teal-ink: #084736;
+    --amber: #9A5B12;    --amber-bg: #FAEFDC;  --amber-ink: #5E3606;
+    --coral: #B2452F;    --coral-bg: #FBEAE4;
+    --red: #C0392B;      --red-bg: #FBEAE7;
+    --green: #1F8A5B;    --green-bg: #E4F4EC;
+    --gold: #A9760D;     --gold-bg: #F9EFD7;
 
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
-      color: var(--text);
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem 1rem 4rem;
-    }
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
 
-    .theme-toggle {
-      position: fixed;
-      top: 1rem; right: 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 50%;
-      width: 2.4rem; height: 2.4rem;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background .2s;
-      z-index: 999;
-    }
-    .theme-toggle:hover { background: var(--wave); }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 3rem;
-      margin-top: 2rem;
-    }
-    .hero-logo {
-      font-size: 3.5rem;
-      margin-bottom: .5rem;
-      filter: drop-shadow(0 4px 16px rgba(0,188,212,.4));
-    }
-    .hero h1 {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 700;
-      letter-spacing: -.5px;
-      line-height: 1.2;
-    }
-    .hero h1 span { color: var(--accent); }
-    .hero p {
-      margin-top: .6rem;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-    .hero-badge {
-      display: inline-block;
-      margin-top: 1rem;
-      background: rgba(0,188,212,.15);
-      border: 1px solid rgba(0,188,212,.3);
-      color: var(--accent);
-      border-radius: 2rem;
-      padding: .3rem 1rem;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .5px;
-    }
+  html { scroll-behavior: smooth; }
 
-    .modules {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.4rem;
-      width: 100%;
-      max-width: 960px;
-    }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-    .module-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem 1.6rem 1.4rem;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: .6rem;
-      transition: transform .2s, box-shadow .2s, border-color .2s;
-      position: relative;
-      overflow: hidden;
-    }
-    .module-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, var(--accent-card, rgba(0,188,212,.08)) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .module-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,.3);
-      border-color: var(--accent);
-    }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 18px 80px; }
 
-    .module-num {
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--accent);
-      opacity: .8;
-    }
-    .module-icon { font-size: 2.4rem; line-height: 1; }
-    .module-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-    .module-desc {
-      font-size: .85rem;
-      color: var(--muted);
-      line-height: 1.5;
-      flex: 1;
-    }
-    .module-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .35rem;
-      margin-top: .4rem;
-    }
-    .module-tag {
-      font-size: .72rem;
-      padding: .18rem .6rem;
-      border-radius: 2rem;
-      background: rgba(255,255,255,.07);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .module-arrow {
-      font-size: .85rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-top: .4rem;
-    }
+  /* ── HEADER ── */
+  header {
+    padding: 40px 0 26px;
+    text-align: left;
+  }
+  .kicker {
+    font-size: 11px; font-weight: 600; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .lede {
+    font-size: 15px; color: var(--ink-2); max-width: 620px;
+    line-height: 1.6;
+  }
 
-    .module-card.soon {
-      opacity: .5;
-      pointer-events: none;
-    }
-    .soon-badge {
-      position: absolute;
-      top: 1rem; right: 1rem;
-      background: var(--gold);
-      color: #000;
-      font-size: .68rem;
-      font-weight: 700;
-      padding: .2rem .55rem;
-      border-radius: 2rem;
-    }
+  /* ── STICKY TABS ── */
+  .tabs-sticky {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251,250,248,0.85);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 0.5px solid var(--line);
+    margin: 0 -18px 28px;
+    padding: 0 18px;
+  }
+  .tabs {
+    display: flex; gap: 4px; overflow-x: auto;
+    scrollbar-width: none; padding: 9px 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    font-size: 13px; font-weight: 500;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: none; background: transparent;
+    color: var(--ink-2);
+    cursor: pointer; white-space: nowrap;
+    font-family: inherit;
+    transition: background .15s, color .15s;
+  }
+  .tab:hover { background: rgba(40,38,30,0.045); color: var(--ink); }
+  .tab.active { background: var(--navy); color: #fff; }
 
-    .footer {
-      margin-top: 3rem;
-      color: var(--muted);
-      font-size: .8rem;
-      text-align: center;
-      opacity: .7;
-    }
+  /* ── PANELS ── */
+  .panel { display: none; animation: fade .25s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    @media (max-width: 500px) {
-      .modules { grid-template-columns: 1fr; }
-    }
-  </style>
+  .section-intro {
+    font-size: 14px; color: var(--ink-2); line-height: 1.65;
+    margin-bottom: 22px; max-width: 640px;
+  }
+  .section-intro strong { color: var(--ink); font-weight: 600; }
+
+  h2 {
+    font-size: 20px; font-weight: 620; letter-spacing: -0.01em;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .h2-sub { font-size: 13px; color: var(--ink-3); margin-bottom: 20px; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(40,38,30,0.03), 0 6px 18px rgba(40,38,30,0.025);
+  }
+  .card-flush { padding: 8px; }
+
+  /* ── SVG diagram styles ── */
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .th { font-size: 13.5px; font-weight: 560; }
+  .ts { font-size: 11px; font-weight: 400; }
+
+  .n-blue rect, .n-blue ellipse { fill: var(--blue-bg); stroke: var(--blue); }
+  .n-blue .th { fill: var(--blue-ink); } .n-blue .ts { fill: var(--blue); }
+  .n-teal rect { fill: var(--teal-bg); stroke: var(--teal); }
+  .n-teal .th { fill: var(--teal-ink); } .n-teal .ts { fill: var(--teal); }
+  .n-amber rect { fill: var(--amber-bg); stroke: var(--amber); }
+  .n-amber .th { fill: var(--amber-ink); } .n-amber .ts { fill: var(--amber); }
+  .n-gray rect { fill: #F2F0EA; stroke: var(--ink-2); }
+  .n-gray .th { fill: var(--ink); } .n-gray .ts { fill: var(--ink-2); }
+
+  /* ── LANE LEGEND chips ── */
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 500; color: var(--ink-2);
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--card); border: 0.5px solid var(--line);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── RACI table ── */
+  table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.grid th {
+    font-size: 11px; font-weight: 600; color: var(--ink-2);
+    text-align: left; padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  table.grid td {
+    padding: 10px; border-bottom: 0.5px solid var(--line-soft);
+    color: var(--ink); vertical-align: middle;
+  }
+  table.grid tr:last-child td { border-bottom: none; }
+  table.grid tr:hover td { background: rgba(40,38,30,0.018); }
+  .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 7px;
+    font-size: 11px; font-weight: 650;
+  }
+  .b-r { background: var(--red-bg); color: var(--red); }
+  .b-a { background: var(--gold-bg); color: var(--gold); }
+  .b-c { background: var(--blue-bg); color: var(--blue); }
+  .b-i { background: #F0EEE8; color: var(--ink-3); }
+
+  .raci-key { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: var(--ink-2); }
+  .raci-key span { display: inline-flex; align-items: center; gap: 7px; }
+
+  /* ── Critical path ── */
+  .cp-lane { margin-bottom: 18px; }
+  .cp-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 9px; }
+  .cp-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .cp-task {
+    font-size: 12px; padding: 6px 12px; border-radius: 8px;
+    background: #F2F0EA; border: 0.5px solid var(--line); color: var(--ink);
+  }
+  .cp-task.crit { background: var(--red-bg); border-color: rgba(192,57,43,.35); color: var(--red); font-weight: 500; }
+  .cp-task.gate { background: var(--gold-bg); border-color: rgba(169,118,13,.4); color: var(--gold); border-style: dashed; font-weight: 500; }
+  .cp-arrow { color: var(--ink-3); font-size: 13px; }
+
+  .callout {
+    background: var(--teal-bg);
+    border: 0.5px solid rgba(14,110,86,.25);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px; font-size: 13px; color: var(--teal-ink);
+    line-height: 1.6; margin-top: 6px;
+  }
+  .callout strong { font-weight: 650; }
+
+  /* ── module map cards ── */
+  .mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mod {
+    border-radius: var(--radius-sm); padding: 14px;
+    border: 0.5px solid var(--line);
+  }
+  .mod.m-blue { background: var(--blue-bg); border-color: rgba(27,94,140,.2); }
+  .mod.m-teal { background: var(--teal-bg); border-color: rgba(14,110,86,.2); }
+  .mod.m-amber { background: var(--amber-bg); border-color: rgba(154,91,18,.2); }
+  .mod.m-coral { background: var(--coral-bg); border-color: rgba(178,69,47,.2); }
+  .mod-title { font-size: 13px; font-weight: 650; margin-bottom: 10px; }
+  .m-blue .mod-title { color: var(--blue-ink); }
+  .m-teal .mod-title { color: var(--teal-ink); }
+  .m-amber .mod-title { color: var(--amber-ink); }
+  .m-coral .mod-title { color: var(--coral); }
+  .mod-item {
+    font-size: 11.5px; color: var(--ink-2); padding: 5px 0;
+    border-top: 0.5px solid rgba(40,38,30,.08); line-height: 1.4;
+  }
+  .mod-item:first-of-type { border-top: none; }
+  .mod-item b { color: var(--ink); font-weight: 600; font-size: 12px; display: block; }
+
+  /* ── DB tables ── */
+  .db-table { font-size: 12px; }
+  .db-row { display: grid; grid-template-columns: 130px 1fr 90px; gap: 10px; padding: 9px 10px; border-bottom: 0.5px solid var(--line-soft); align-items: baseline; }
+  .db-row:last-child { border-bottom: none; }
+  .db-row.head { font-weight: 600; color: var(--ink-2); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--line); }
+  .db-name { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12px; color: var(--navy); font-weight: 500; }
+  .db-fields { color: var(--ink-2); font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.5; }
+  .db-mod { color: var(--ink-3); font-size: 11px; }
+
+  /* ── notes area ── */
+  .notes {
+    margin-top: 22px;
+    border: 1px dashed rgba(40,38,30,.22);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    background: #FDFCFA;
+  }
+  .notes-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .notes-label::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+  }
+  .notes-lines { }
+  .notes-lines div {
+    border-bottom: 0.5px solid var(--line); height: 30px;
+  }
+  .notes-edit {
+    width: 100%; min-height: 96px; border: none; outline: none;
+    background: transparent; font-family: inherit; font-size: 14px;
+    color: var(--ink); line-height: 1.9; resize: vertical;
+  }
+  .notes-edit::placeholder { color: var(--ink-3); }
+
+  .hint {
+    font-size: 12px; color: var(--ink-3); margin-top: 8px; line-height: 1.5;
+  }
+
+  footer {
+    margin-top: 50px; padding-top: 22px;
+    border-top: 0.5px solid var(--line);
+    font-size: 12px; color: var(--ink-3); text-align: center; line-height: 1.7;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .tabs-sticky { display: none; }
+    .panel { display: block !important; page-break-before: always; }
+    .panel:first-of-type { page-break-before: avoid; }
+    body { background: #fff; }
+    .card { box-shadow: none; border-color: #ccc; }
+    .notes-edit { border: none; }
+    header { padding-top: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .mod-grid { grid-template-columns: 1fr; }
+    .db-row { grid-template-columns: 1fr; gap: 3px; }
+    .db-row.head { display: none; }
+    .db-mod { color: var(--teal); }
+  }
+</style>
 </head>
 <body>
-  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Tema değiştir">🌙</button>
+<div class="wrap">
 
-  <div class="hero">
-    <div class="hero-logo">⚓</div>
-    <h1>AGM <span>Marine Suite</span></h1>
-    <p>Antalya Gemi Mühendislik — Operasyon Platformu</p>
-    <span class="hero-badge">BETA v0.1</span>
+  <header>
+    <div class="kicker">İşletim Sistemi · Operating System</div>
+    <h1>Gemi Mühendisliği &amp;<br>Yat Bakım-Onarım</h1>
+    <p class="lede">Ofis ve atölyeler arasındaki tüm iş akışını, sorumluluk dağılımını ve yazılım modüllerini tek belgede toplar. Sekmelere dokunarak katmanlar arası geçiş yapın; her bölümün altındaki not alanına yazab, PDF'e aktarıp Apple Pencil ile işaretleyebilirsiniz.</p>
+  </header>
+
+  <div class="tabs-sticky">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="flow">İş Akışı</button>
+      <button class="tab" data-t="modules">Yazılım Modülleri</button>
+      <button class="tab" data-t="raci">RACI Matrisi</button>
+      <button class="tab" data-t="critical">Kritik Yol</button>
+    </div>
   </div>
 
-  <div class="modules">
+  <!-- ════════ FLOW ════════ -->
+  <div class="panel active" id="p-flow">
+    <h2>İş Akış Haritası</h2>
+    <div class="h2-sub">Müşteri → Ofis → Atölye · uçtan uca süreç döngüsü</div>
+    <p class="section-intro">Sistemin kalbi <strong>izolasyon prensibidir</strong>: atölye müşteriyle finansal muhatap olmaz, ofis koruyucu kalkandır. Aşağıdaki harita her aşamanın hangi tarafta gerçekleştiğini ve revize döngülerinin nerede devreye girdiğini gösterir.</p>
 
-    <a href="bakim.html" class="module-card" style="--accent-card: rgba(0,188,212,.1)">
-      <div class="module-num">Modül 01</div>
-      <div class="module-icon">🚢</div>
-      <div class="module-title">Su Altı Bakım<br>Hesaplayıcı</div>
-      <div class="module-desc">Tekne seçimi, iş kapsamı, işçilik ve malzeme hesabını adım adım yapın. Detaylı fiyat özeti oluşturun.</div>
-      <div class="module-tags">
-        <span class="module-tag">Boyut Hesabı</span>
-        <span class="module-tag">Sarf Malzeme</span>
-        <span class="module-tag">İşçilik</span>
-        <span class="module-tag">Fiyat Özeti</span>
-      </div>
-      <div class="module-arrow">Modüle Gir →</div>
-    </a>
+    <div class="legend">
+      <span class="chip"><span class="dot" style="background:var(--blue)"></span>Müşteri</span>
+      <span class="chip"><span class="dot" style="background:var(--teal)"></span>Ofis</span>
+      <span class="chip"><span class="dot" style="background:var(--amber)"></span>Atölye</span>
+      <span class="chip"><span class="dot" style="background:var(--red)"></span>Revize / ret döngüsü</span>
+    </div>
 
-    <a href="crm.html" class="module-card" style="--accent-card: rgba(255,193,7,.08)">
-      <div class="module-num">Modül 02</div>
-      <div class="module-icon">👥</div>
-      <div class="module-title">CRM — Müşteri &<br>Talep Yönetimi</div>
-      <div class="module-desc">Müşteri kayıtları, tekne bilgileri ve talep takibi. Otomatik P1–P4 öncelik skorlaması ile iş akışı yönetimi.</div>
-      <div class="module-tags">
-        <span class="module-tag">Müşteri Kaydı</span>
-        <span class="module-tag">Talep Takibi</span>
-        <span class="module-tag">Öncelik Puanı</span>
-        <span class="module-tag">CSV Export</span>
-      </div>
-      <div class="module-arrow">Modüle Gir →</div>
-    </a>
+    <div class="card card-flush">
+      <svg viewBox="0 0 680 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="İş akış haritası">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
 
-    <a href="servis.html" class="module-card" style="--accent-card: rgba(76,175,80,.08)">
-      <div class="module-num">Modül 03</div>
-      <div class="module-icon">🔧</div>
-      <div class="module-title">Servis Teklif<br>Hesaplayıcı</div>
-      <div class="module-desc">Motor, boya, mekanik, elektrik ve daha fazlası için servis kalemleri seçin. Otomatik fiyatlandırma ile teklif oluşturun.</div>
-      <div class="module-tags">
-        <span class="module-tag">Servis Kalemleri</span>
-        <span class="module-tag">Oran Kartı</span>
-        <span class="module-tag">KDV Hesabı</span>
-        <span class="module-tag">Yazdır</span>
-      </div>
-      <div class="module-arrow">Modüle Gir →</div>
-    </a>
+        <rect x="0"   y="0" width="226" height="780" fill="var(--blue-bg)" opacity=".75"/>
+        <rect x="226" y="0" width="228" height="780" fill="var(--teal-bg)" opacity=".75"/>
+        <rect x="454" y="0" width="226" height="780" fill="var(--amber-bg)" opacity=".75"/>
+        <!-- column dividers -->
+        <line x1="226" y1="4" x2="226" y2="776" stroke="var(--teal)" stroke-width="1.4" opacity=".35"/>
+        <line x1="454" y1="4" x2="454" y2="776" stroke="var(--amber)" stroke-width="1.4" opacity=".35"/>
+        <line x1="2"   y1="4" x2="2"   y2="776" stroke="var(--blue)" stroke-width="1.4" opacity=".35"/>
+        <line x1="678" y1="4" x2="678" y2="776" stroke="var(--amber)" stroke-width="1.4" opacity=".35"/>
 
-    <div class="module-card soon">
-      <div class="soon-badge">Yakında</div>
-      <div class="module-num">Modül 04</div>
-      <div class="module-icon">📋</div>
-      <div class="module-title">İş Emri &<br>Scheduling</div>
-      <div class="module-desc">İş emirleri oluşturun, teknisyen ataması yapın ve takvim üzerinde operasyonları planlayın.</div>
-      <div class="module-tags">
-        <span class="module-tag">İş Emri</span>
-        <span class="module-tag">Takvim</span>
-        <span class="module-tag">Atama</span>
+        <g class="n-blue"><rect x="4" y="6" width="218" height="32" rx="8" stroke-width="1"/><text class="th" x="113" y="22" text-anchor="middle" dominant-baseline="central">Müşteri</text></g>
+        <g class="n-teal"><rect x="230" y="6" width="220" height="32" rx="8" stroke-width="1"/><text class="th" x="340" y="22" text-anchor="middle" dominant-baseline="central">Ofis</text></g>
+        <g class="n-amber"><rect x="458" y="6" width="218" height="32" rx="8" stroke-width="1"/><text class="th" x="567" y="22" text-anchor="middle" dominant-baseline="central">Atölye</text></g>
+
+        <g class="n-blue"><rect x="14" y="58" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="113" y="78" text-anchor="middle" dominant-baseline="central">Talep oluşturma</text><text class="ts" x="113" y="97" text-anchor="middle" dominant-baseline="central">Tel / e-posta / WhatsApp</text></g>
+        <line x1="212" y1="84" x2="230" y2="84" stroke="var(--blue)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="58" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="78" text-anchor="middle" dominant-baseline="central">Intake &amp; öncelik skoru</text><text class="ts" x="340" y="97" text-anchor="middle" dominant-baseline="central">Form · P1–P4 atama</text></g>
+        <line x1="340" y1="110" x2="340" y2="130" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="130" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="150" text-anchor="middle" dominant-baseline="central">Keşif randevusu</text><text class="ts" x="340" y="169" text-anchor="middle" dominant-baseline="central">Ofis + atölye şefi sahada</text></g>
+        <line x1="440" y1="156" x2="458" y2="156" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-amber"><rect x="468" y="130" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="567" y="150" text-anchor="middle" dominant-baseline="central">Teknik intake formu</text><text class="ts" x="567" y="169" text-anchor="middle" dominant-baseline="central">Atölye şefi doldurur</text></g>
+        <path d="M468 156 L454 156 L454 222 L440 222" fill="none" stroke="var(--amber)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="202" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="222" text-anchor="middle" dominant-baseline="central">Teknik analiz</text><text class="ts" x="340" y="241" text-anchor="middle" dominant-baseline="central">Maliyet + süre hesabı</text></g>
+        <line x1="340" y1="254" x2="340" y2="274" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="274" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="294" text-anchor="middle" dominant-baseline="central">Teklif hazırlama</text><text class="ts" x="340" y="313" text-anchor="middle" dominant-baseline="central">TR/EN · döviz klozu</text></g>
+        <line x1="240" y1="300" x2="212" y2="300" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-blue"><rect x="14" y="274" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="113" y="294" text-anchor="middle" dominant-baseline="central">Teklif inceleme</text><text class="ts" x="113" y="313" text-anchor="middle" dominant-baseline="central">Onay veya revize</text></g>
+        <path d="M14 290 L6 290 L6 156 L14 156" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+        <text class="ts" x="24" y="226" style="fill:var(--red)">revize</text>
+        <line x1="113" y1="326" x2="113" y2="346" stroke="var(--blue)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-blue"><rect x="14" y="346" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="113" y="366" text-anchor="middle" dominant-baseline="central">Avans ödemesi</text><text class="ts" x="113" y="385" text-anchor="middle" dominant-baseline="central">%30–40 · onay tetikler</text></g>
+        <line x1="212" y1="372" x2="230" y2="372" stroke="var(--blue)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="346" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="366" text-anchor="middle" dominant-baseline="central">İş emri oluşturma</text><text class="ts" x="340" y="385" text-anchor="middle" dominant-baseline="central">IE numarası · slot atama</text></g>
+        <line x1="440" y1="372" x2="458" y2="372" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-amber"><rect x="468" y="346" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="567" y="366" text-anchor="middle" dominant-baseline="central">Parça &amp; malzeme</text><text class="ts" x="567" y="385" text-anchor="middle" dominant-baseline="central">Stok kontrolü + tedarik</text></g>
+        <line x1="567" y1="398" x2="567" y2="418" stroke="var(--amber)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-amber"><rect x="468" y="418" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="567" y="438" text-anchor="middle" dominant-baseline="central">Saha uygulaması</text><text class="ts" x="567" y="457" text-anchor="middle" dominant-baseline="central">Kritik yol takibi</text></g>
+        <line x1="567" y1="470" x2="567" y2="490" stroke="var(--amber)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-amber"><rect x="468" y="490" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="567" y="510" text-anchor="middle" dominant-baseline="central">Teknik rapor</text><text class="ts" x="567" y="529" text-anchor="middle" dominant-baseline="central">Ölçüm · parça · fotoğraf</text></g>
+        <path d="M468 516 L454 516 L454 588 L440 588" fill="none" stroke="var(--amber)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="562" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="582" text-anchor="middle" dominant-baseline="central">QC denetimi</text><text class="ts" x="340" y="601" text-anchor="middle" dominant-baseline="central">Ofis mühendisi onayı</text></g>
+        <path d="M440 578 L454 578 L454 516 L468 516" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+        <text class="ts" x="456" y="552" style="fill:var(--red)">ret</text>
+        <line x1="340" y1="614" x2="340" y2="634" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-teal"><rect x="240" y="634" width="200" height="52" rx="9" stroke-width="1"/><text class="th" x="340" y="654" text-anchor="middle" dominant-baseline="central">Yönetici özeti + fatura</text><text class="ts" x="340" y="673" text-anchor="middle" dominant-baseline="central">PDF · hakediş · tahsilat</text></g>
+        <line x1="240" y1="660" x2="212" y2="660" stroke="var(--teal)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-blue"><rect x="14" y="634" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="113" y="654" text-anchor="middle" dominant-baseline="central">Final ödeme</text><text class="ts" x="113" y="673" text-anchor="middle" dominant-baseline="central">İş emri kapanışı</text></g>
+        <line x1="113" y1="686" x2="113" y2="706" stroke="var(--blue)" stroke-width="1.3" marker-end="url(#ar)"/>
+
+        <g class="n-blue"><rect x="14" y="706" width="198" height="52" rx="9" stroke-width="1"/><text class="th" x="113" y="726" text-anchor="middle" dominant-baseline="central">Teslimat &amp; arşiv</text><text class="ts" x="113" y="745" text-anchor="middle" dominant-baseline="central">Garanti belgesi · kapanış</text></g>
+
+        <line x1="4" y1="50"  x2="676" y2="50"  stroke="var(--ink-3)" stroke-width="1" opacity=".55"/>
+        <line x1="4" y1="196" x2="676" y2="196" stroke="var(--ink-3)" stroke-width="0.9" stroke-dasharray="6 4" opacity=".45"/>
+        <line x1="4" y1="340" x2="676" y2="340" stroke="var(--ink-3)" stroke-width="0.9" stroke-dasharray="6 4" opacity=".45"/>
+        <line x1="4" y1="484" x2="676" y2="484" stroke="var(--ink-3)" stroke-width="0.9" stroke-dasharray="6 4" opacity=".45"/>
+        <line x1="4" y1="628" x2="676" y2="628" stroke="var(--ink-3)" stroke-width="0.9" stroke-dasharray="6 4" opacity=".45"/>
+
+        <text class="ts" x="670" y="128" text-anchor="end" style="fill:var(--amber-ink);font-weight:650;letter-spacing:.1em">KEŞİF</text>
+        <text class="ts" x="670" y="270" text-anchor="end" style="fill:var(--amber-ink);font-weight:650;letter-spacing:.1em">TEKLİF</text>
+        <text class="ts" x="670" y="430" text-anchor="end" style="fill:var(--amber-ink);font-weight:650;letter-spacing:.1em">UYGULAMA</text>
+        <text class="ts" x="670" y="558" text-anchor="end" style="fill:var(--amber-ink);font-weight:650;letter-spacing:.1em">KALİTE</text>
+        <text class="ts" x="670" y="700" text-anchor="end" style="fill:var(--amber-ink);font-weight:650;letter-spacing:.1em">KAPANIŞ</text>
+      </svg>
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Notlarım — İş Akışı</div>
+      <textarea class="notes-edit" placeholder="Bu akışla ilgili notlarınızı buraya yazın. (PDF'e aktarmadan önce yazabilir, ya da PDF olarak kaydedip Apple Pencil ile üzerine işaretleyebilirsiniz.)"></textarea>
+    </div>
+  </div>
+
+  <!-- ════════ MODULES ════════ -->
+  <div class="panel" id="p-modules">
+    <h2>Yazılım Modülleri &amp; Veritabanı</h2>
+    <div class="h2-sub">Yazılımcıya gösterilecek mimari — hangi akış adımı hangi modüle karşılık gelir</div>
+    <p class="section-intro">Her şey <strong>iş emri (work_orders) üzerinden</strong> birbirine bağlanır. Müşteri kaydından başlayıp teklif, iş emri, teknik rapor ve faturaya uzanan tek bir zincir vardır. Atölye izolasyonu burada bir <strong>yetki/rol meselesidir</strong>: teknisyen teklif ve fatura tablolarını göremez.</p>
+
+    <div class="card">
+      <div class="mod-grid">
+        <div class="mod m-blue">
+          <div class="mod-title">CRM Modülü</div>
+          <div class="mod-item"><b>Müşteri kaydı</b>ad, tekne, iletişim, kaynak</div>
+          <div class="mod-item"><b>Talep girişi</b>kanal, tür, zaman, bütçe</div>
+          <div class="mod-item"><b>Öncelik skoru</b>P1–P4 otomatik hesap</div>
+        </div>
+        <div class="mod m-teal">
+          <div class="mod-title">Teklif Modülü</div>
+          <div class="mod-item"><b>Teklif oluşturucu</b>işçilik + parça + KDV</div>
+          <div class="mod-item"><b>PDF çıktı</b>TR/EN, döviz klozu</div>
+          <div class="mod-item"><b>Onay geçmişi</b>versiyon, tarih damgası</div>
+        </div>
+        <div class="mod m-amber">
+          <div class="mod-title">İş Emri &amp; Scheduling</div>
+          <div class="mod-item"><b>İş emri (IE no)</b>atölye, teknisyen, slot</div>
+          <div class="mod-item"><b>Takvim görünümü</b>atölye bazlı kritik yol</div>
+          <div class="mod-item"><b>Bağımlılık uyarısı</b>torna → motor kilidi</div>
+        </div>
+        <div class="mod m-coral">
+          <div class="mod-title">Stok &amp; Satın Alma</div>
+          <div class="mod-item"><b>Stok takibi</b>atölye bazlı, lot, eşik</div>
+          <div class="mod-item"><b>Tedarik siparişi</b>tedarikçi, döviz, süre</div>
+          <div class="mod-item"><b>İE'ye bağlama</b>part no, lot → iş emri</div>
+        </div>
+        <div class="mod m-amber">
+          <div class="mod-title">Teknik Rapor Modülü</div>
+          <div class="mod-item"><b>Atölye formu</b>ölçüm, parça, fotoğraf</div>
+          <div class="mod-item"><b>Açık kalem logu</b>kapsam dışı gözlemler</div>
+          <div class="mod-item"><b>QC onay ekranı</b>mühendis imzası</div>
+        </div>
+        <div class="mod m-teal">
+          <div class="mod-title">Finans &amp; Raporlama</div>
+          <div class="mod-item"><b>Hakediş &amp; fatura</b>avans mahsubu, KDV</div>
+          <div class="mod-item"><b>Yönetici özeti PDF</b>trafik ışığı skalası</div>
+          <div class="mod-item"><b>Analitik</b>atölye verimlilik, gelir</div>
+        </div>
       </div>
     </div>
 
-    <div class="module-card soon">
-      <div class="soon-badge">Yakında</div>
-      <div class="module-num">Modül 05</div>
-      <div class="module-icon">📦</div>
-      <div class="module-title">Stok &<br>Satın Alma</div>
-      <div class="module-desc">Malzeme envanteri, tedarikçi yönetimi ve satın alma talep akışı.</div>
-      <div class="module-tags">
-        <span class="module-tag">Envanter</span>
-        <span class="module-tag">Tedarikçi</span>
-        <span class="module-tag">Satın Alma</span>
+    <div class="card">
+      <div style="font-size:13px;font-weight:650;color:var(--navy);margin-bottom:14px">Temel Veritabanı Tabloları</div>
+      <div class="db-table">
+        <div class="db-row head"><div>Tablo</div><div>Kritik alanlar</div><div>Modül</div></div>
+        <div class="db-row"><div class="db-name">customers</div><div class="db-fields">id, name, boat_name, boat_reg, flag, source</div><div class="db-mod">CRM</div></div>
+        <div class="db-row"><div class="db-name">requests</div><div class="db-fields">id, customer_id, type, priority_score, channel</div><div class="db-mod">CRM</div></div>
+        <div class="db-row"><div class="db-name">quotes</div><div class="db-fields">id, request_id, version, currency, status, pdf_url</div><div class="db-mod">Teklif</div></div>
+        <div class="db-row"><div class="db-name">work_orders</div><div class="db-fields">id, quote_id, workshop, technician_ids, slot</div><div class="db-mod">İş emri</div></div>
+        <div class="db-row"><div class="db-name">tech_reports</div><div class="db-fields">id, work_order_id, measurements, parts_used, photos</div><div class="db-mod">Teknik rapor</div></div>
+        <div class="db-row"><div class="db-name">invoices</div><div class="db-fields">id, work_order_id, advance_paid, balance, status</div><div class="db-mod">Finans</div></div>
+        <div class="db-row"><div class="db-name">stock_items</div><div class="db-fields">id, workshop, part_no, lot, qty, reorder_threshold</div><div class="db-mod">Stok</div></div>
       </div>
     </div>
 
+    <div class="callout">
+      <strong>Yazılımcıya 3 altın kural:</strong> ① Her şey <code>work_orders.id</code> üzerinden bağlanır — iş emri kapanmadan fatura oluşturulamaz. ② Atölye izolasyonu rol bazlı yetkidir; teknisyen <code>quotes</code> ve <code>invoices</code> tablolarını göremez. ③ <code>priority_score</code> elle yazılmaz, kriterlere göre uygulama katmanında hesaplanır.
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Notlarım — Yazılım Modülleri</div>
+      <textarea class="notes-edit" placeholder="Yazılımcıyla konuşurken aklınıza gelenler, eklemek istediğiniz alanlar..."></textarea>
+    </div>
   </div>
 
-  <div class="footer">AGM · Antalya Gemi Mühendislik &nbsp;|&nbsp; Marine Suite Beta</div>
+  <!-- ════════ RACI ════════ -->
+  <div class="panel" id="p-raci">
+    <h2>Sorumluluk Matrisi (RACI)</h2>
+    <div class="h2-sub">Her aşamada kim yapar, kim hesap verir, kime danışılır</div>
+    <p class="section-intro">RACI, izolasyon prensibini somutlaştırır. Dikkat edilecek nokta: <strong>saha uygulamasında atölye sorumludur ama hesap veren yine ofistir</strong> — müşteriye karşı tüm sorumluluk merkezi ofiste kalır.</p>
 
-  <script>
-    const THEME_KEY = 'marine_theme';
+    <div class="card">
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Süreç adımı</th>
+            <th>Ofis Müd.</th>
+            <th>Ofis Uzm.</th>
+            <th>Atölye Şefi</th>
+            <th>Teknisyen</th>
+            <th>Müşteri</th>
+          </tr>
+        </thead>
+        <tbody id="raci-body"></tbody>
+      </table>
+      <div class="raci-key">
+        <span><span class="badge b-r">R</span> Sorumlu (yapan)</span>
+        <span><span class="badge b-a">A</span> Onay makamı (hesap verir)</span>
+        <span><span class="badge b-c">C</span> Danışılan</span>
+        <span><span class="badge b-i">I</span> Bilgilendirilen</span>
+      </div>
+    </div>
 
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeBtn').textContent = t === 'dark' ? '🌙' : '☀️';
-    }
+    <div class="notes">
+      <div class="notes-label">Notlarım — RACI</div>
+      <textarea class="notes-edit" placeholder="Rol dağılımıyla ilgili düzeltmeler, eklenecek roller..."></textarea>
+    </div>
+  </div>
 
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = cur === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(THEME_KEY, next);
-      applyTheme(next);
-    }
+  <!-- ════════ CRITICAL PATH ════════ -->
+  <div class="panel" id="p-critical">
+    <h2>Kritik Yol Analizi</h2>
+    <div class="h2-sub">Atölyeler arası bağımlılıklar ve önceliklendirme</div>
+    <p class="section-intro"><strong style="color:var(--red)">Kırmızı</strong> kutular kritik yoldadır — gecikmesi tüm projeyi kaydırır. <strong style="color:var(--gold)">Turuncu kesik</strong> kutular kapı noktalarıdır: bir sonraki adım, bu adım bitmeden başlatılamaz.</p>
 
-    (function() {
-      const saved = localStorage.getItem(THEME_KEY) || 'dark';
-      applyTheme(saved);
-    })();
-  </script>
+    <div class="card">
+      <div id="cp-content"></div>
+    </div>
+
+    <div class="callout">
+      <strong>Önceliklendirme algoritması:</strong> Torna/Mekanik işlerin float süresi sıfır kabul edilir. Motor ayarı, torna sertifikası alınmadan başlatılamaz. Boya katı, su altı metal işleri bitmeden uygulanamaz. GRP tamiri varsa min. 48 saat kürleme beklenir. Antalya'da en sık gecikme nedeni ithal parçanın gümrük/kargo belirsizliğidir — bu yüzden parça teyidi olmadan motor revizyon randevusu oluşturulmaz.
+    </div>
+
+    <div class="notes">
+      <div class="notes-label">Notlarım — Kritik Yol</div>
+      <textarea class="notes-edit" placeholder="Sık yaşanan darboğazlar, sezona özel notlar..."></textarea>
+    </div>
+  </div>
+
+  <footer>
+    Gemi Mühendisliği &amp; Yat Bakım-Onarım — İşletim Sistemi<br>
+    Bu belge iPad Safari'de açılabilir · Paylaş → "PDF Olarak Kaydet" ile arşivlenebilir
+  </footer>
+
+</div>
+
+<script>
+  // ── Tabs ──
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('p-' + t.dataset.t).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  // ── RACI data ──
+  const raci = [
+    ['Müşteri talebi alımı','A','R','I','I','C'],
+    ['Saha keşfi & intake','A','C','R','C','I'],
+    ['Maliyet & süre analizi','A','R','C','I','I'],
+    ['Teklif hazırlama','A','R','I','I','C'],
+    ['Teklif sunumu & müzakere','R','C','I','I','A'],
+    ['Avans & sipariş onayı','A','R','I','I','R'],
+    ['Parça & malzeme siparişi','A','R','C','I','I'],
+    ['İş sıralaması (scheduling)','A','R','C','I','I'],
+    ['Saha uygulaması','I','I','A','R','I'],
+    ['Atölye teknik raporu','I','C','R','C','I'],
+    ['QC denetimi & onay','A','R','C','I','I'],
+    ['Hakediş & faturalandırma','A','R','I','I','I'],
+    ['Yönetici özeti & teslimat','A','R','I','I','C'],
+  ];
+  const cls = { R:'b-r', A:'b-a', C:'b-c', I:'b-i' };
+  const tb = document.getElementById('raci-body');
+  raci.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-size:12.5px">${r[0]}</td>` +
+      r.slice(1).map(v => `<td><span class="badge ${cls[v]}">${v}</span></td>`).join('');
+    tb.appendChild(tr);
+  });
+
+  // ── Critical path data ──
+  const lanes = [
+    { name:'Motor', color:'#C0392B', tasks:[['Boroskopi',0],['Söküm & analiz',1],['Parça temin (import)',1],['Revizyon',1],['Test & trim',1]] },
+    { name:'Torna / Mekanik', color:'#A9760D', tasks:[['Şaft söküm',1],['Torna işlemi',2],['Rulman & keçe',1],['Sertifika',2]] },
+    { name:'Elektrik', color:'#1B5E8C', tasks:[['Panel diyagramı',0],['Solar/akü değerlendirme',0],['Kablo çekimi',0],['Yük testi',0]] },
+    { name:'Boya & GRP', color:'#0E6E56', tasks:[['Çıkarma & yıkama',0],['Osmos tespiti',2],['Kompozit tamir',1],['Primer & anti-fouling',1]] },
+    { name:'Ahşap & Donatım', color:'#7A4FB2', tasks:[['Marangozluk',0],['Döşeme',0],['Tente / yelken',0]] },
+  ];
+  const cp = document.getElementById('cp-content');
+  lanes.forEach(l => {
+    const d = document.createElement('div');
+    d.className = 'cp-lane';
+    d.innerHTML = `<div class="cp-head"><span class="dot" style="background:${l.color}"></span>${l.name}</div>
+      <div class="cp-flow">${l.tasks.map((t,i) =>
+        `${i>0?'<span class="cp-arrow">→</span>':''}<span class="cp-task ${t[1]===1?'crit':t[1]===2?'gate':''}">${t[0]}</span>`
+      ).join('')}</div>`;
+    cp.appendChild(d);
+  });
+</script>
 </body>
 </html>
